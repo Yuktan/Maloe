@@ -23,7 +23,7 @@ jobs:
       - name: Check site code
         run: npm run check
       - name: Install Railway CLI
-        run: npm install --global @railway/cli
+        run: npm install --global @railway/cli@5.66.0
       - name: Publish to Railway
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
