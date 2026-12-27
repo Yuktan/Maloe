@@ -34,4 +34,10 @@ npm run dev
 
 `npm run check` 检查脚本语法、照片编号、章节链接、字幕时间轴和公开媒体清单。服务使用 `PORT` 环境变量，未设置时监听 3000 端口。
 
-推送到 `main` 后，GitHub Actions 先检查代码，再自动发布到 Railway 的生产环境；也可以在 Actions 页面手动运行 `Publish Maloe`。设计方向和页面规范见 [DESIGN.md](DESIGN.md)。
+## 发布到 maloe.xyz
+
+推送到 `main` 时，[Publish Maloe](https://github.com/Yuktan/Maloe/actions/workflows/deploy.yml) 会检查内容，并通过 [Railway 公共 API](https://docs.railway.com/integrations/api) 核对项目令牌的项目和环境。只有与工作流里指定的生产环境一致时，才会上传网站。
+
+本机的 `railway login` 和 GitHub Actions 的 `RAILWAY_TOKEN` 分开管理。如果 Railway 拒绝了项目令牌，请在对应项目的 Settings → Tokens 创建仅用于 production 的令牌，直接在[仓库的 Actions 密钥设置](https://github.com/Yuktan/Maloe/settings/secrets/actions)中更新 `RAILWAY_TOKEN`，然后重新运行发布任务。不要把令牌发到聊天里、写入仓库或输出到构建日志。
+
+设计方向和页面规范见 [DESIGN.md](DESIGN.md)。
