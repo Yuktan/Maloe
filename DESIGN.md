@@ -5,8 +5,9 @@
 ## 结构
 
 ```text
-首页 /                     介绍与三条内容线
+首页 /                     当年作品与三条内容线
 ├─ 年度盘点 /annual/       每年一篇的目录
+│  ├─ 2026 /annual/2026/   九章书信、相册、两部短片与后记
 │  ├─ 2025 /annual/2025/   长篇正文，可混排照片、视频
 │  ├─ 2024 /annual/2024/   旧文归档，三语全文
 │  ├─ 2023 /annual/2023/   提前版年终总结，三语全文
@@ -23,7 +24,7 @@
 
 - **颜色：**冷纸色 `#edf1f0`、照片白边 `#fafbf9`、深蓝灰文字 `#203337`、次级文字 `#596b6c`、分隔线 `#cbd4d2`、少量选片红 `#a64d58`。这组颜色取自胶片中的蓝天、纸边与红色标签，避免整站变成通用暖米色模板。
 - **字体：**全站以 Songti SC / Iowan Old Style 作标题衬线组合，以 PingFang SC / Avenir Next 作正文和界面文字。旧页面的等宽标签也统一到这套无衬线字族。正文保持宽松行距与适中的行宽。
-- **版式：**首页左边是文字，右边放一张胶片照片；年度目录以年份排序；胶片影集保留照片矩阵。产品页沿用冷纸色，先展示用途，再呈现三步交互演示与产品 Logo。全站使用同一套字体、颜色、内容宽度和顶栏。
+- **版式：**首页左边是最新一期的刊名和读信、看片入口，右边是可以手动翻页的照片组合。往年文章、胶片选片与产品依次铺开；年度目录以年份排序；胶片影集保留照片矩阵。产品页沿用冷纸色，先展示用途和真实成品，再呈现三步交互演示与产品 Logo。演示与真实作品分开标注。全站使用同一套字体、颜色、内容宽度和顶栏。
 - **互动：**导航状态清晰，筛选和分页保留在网址中，大图支持键盘。自动出现的装饰动效保持克制；小屏幕仍可完整阅读。
 
 设计时参考 [Anthropic Frontend Design](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md) 的内容驱动与明确视觉观点，并用 [Vercel Web Interface Guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) 检查可访问性与交互细节。

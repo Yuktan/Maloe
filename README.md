@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `/` | 博客首页 | `index.html` |
 | `/annual/` | 年度盘点目录 | `annual/index.html` |
+| `/annual/2026/` | 《右括号，先空着》九章图文与放映室 | `annual/2026/`、`scripts/render-edition.js` |
 | `/annual/2021/`、`/annual/2023/`、`/annual/2024/`、`/annual/2025/` | 历年全文 | `annual/年份/index.html` |
 | `/film/` | 可筛选、分页的大图影集 | `film/index.html`、`film/gallery-data.js` |
 | `/products/` | 许愿开发 / Vibe Coding | `products/index.html` |
@@ -16,6 +17,9 @@
 原网站的 2025 全文、脚本、样式和 `assets/` 已保留在本仓库；从旧文章导入的 2021、2023、2024 年终总结也已经收录。2023 篇是当年提前写的版本，现有导出资料里没有 2022 篇。以后只在这里修改和发布。旧首页的章节书签会转到 `/annual/2025/`。
 
 ## 更新内容
+
+- **更新首页与 2026 年度盘点**　编辑 `annual/archive-data/2026.js`、同目录下的三语 JSON 和 `scripts/render-edition.js`，运行 `npm run sync:annual`。相册和短片仅使用核准的公开剪辑，保存在 `assets/annual/2026/`。三种语言的字幕放在 `annual/2026/`。视频按需加载，章节跳转以秒为单位。不要提交原始归档、工作目录、聊天、原片或翻译中间文件。
+- **发布产品更新**　已有的 RE:Story 页面可从「许愿开发」和文章后记进入。上线新版本时一起更新 `scripts/render-products.js` 里的产品介绍、版本状态和演示，再运行 `npm run sync:products`。公开体验和私人导入须分开。
 
 - **更新 2021、2023、2024 篇：**编辑 `annual/archive-data/` 中相应年份的资料，中文原文与英语、印尼语译文写在一起；图片放在 `assets/annual/年份/`。运行 `npm run sync:annual` 会重新生成三语正文与年度目录。导入时只使用年度文章及其配图，不收录订阅者数据；2021 年一张显示真实姓名的截图也未公开。
 - **新增年度盘点：**可按历史文章的数据结构添加年份，再更新 `scripts/render-annual.js` 的年份列表；也可像 2025 篇一样建立独立的三语 HTML 页面。文章可以混排文字、照片和带 `controls` 的视频，有对白的视频应提供字幕。保持三个版本的章节 `id` 一致，语言切换才能停留在同一段。
@@ -28,6 +32,6 @@
 npm run dev
 ```
 
-`npm run check` 检查脚本语法、照片编号和文件是否齐全。服务使用 `PORT` 环境变量，未设置时监听 3000 端口。
+`npm run check` 检查脚本语法、照片编号、章节链接、字幕时间轴和公开媒体清单。服务使用 `PORT` 环境变量，未设置时监听 3000 端口。
 
 推送到 `main` 后，GitHub Actions 先检查代码，再自动发布到 Railway 的生产环境；也可以在 Actions 页面手动运行 `Publish Maloe`。设计方向和页面规范见 [DESIGN.md](DESIGN.md)。

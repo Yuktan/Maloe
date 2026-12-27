@@ -81,7 +81,7 @@ function storyHtml(entry, key) {
   <link rel="canonical" href="https://maloe.xyz${localizedRoute}">
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="https://maloe.xyz${route}">
-  <link rel="stylesheet" href="/site.css?v=5">
+  <link rel="stylesheet" href="/site.css?v=6">
   <link rel="stylesheet" href="/annual/archive.css?v=1">
   <script src="/locale.js" defer></script>
   <title>${title} · ${escape(ui.brand)}</title>
@@ -111,13 +111,13 @@ function storyHtml(entry, key) {
 function yearListHtml(key) {
   const ui = locales[key];
   const coverAlt2025 = { zh: '雅加达日落与城市剪影', en: 'Sunset over the Jakarta skyline', id: 'Senja di atas kota Jakarta' };
-  const items = [{ year: '2025', title: { [key]: ui.year2025 }, summary: { [key]: ui.summary2025 }, cover: '/assets/jakarta-sunset.webp', coverAlt: coverAlt2025 }, ...entries];
+  const items = [require('../annual/archive-data/2026'), { year: '2025', title: { [key]: ui.year2025 }, summary: { [key]: ui.summary2025 }, cover: '/assets/jakarta-sunset.webp', coverAlt: coverAlt2025 }, ...entries];
   return items.map(entry => {
     const title = local(entry.title, key);
-    const cover = entry.year === '2025' ? entry.cover : photo(entry.year, entry.cover);
+    const cover = `/assets/annual/2026/year-${entry.year}.webp`;
     return `      <a class="year-entry" href="${ui.prefix}/annual/${entry.year}/" aria-label="${ui.read}: ${title}">
         <span class="year-entry-number">${entry.year}</span>
-        <img src="${cover}" alt="${local(entry.coverAlt || { [key]: title }, key)}" loading="lazy">
+        <img src="${cover}" alt="${local(entry.coverAlt || { [key]: title }, key)}" loading="${entry.year === '2026' ? 'eager' : 'lazy'}">
         <div class="year-entry-body"><h2>${title}</h2><p>${local(entry.summary, key)}</p><span aria-hidden="true">↗</span></div>
       </a>`;
   }).join('\n');
@@ -136,7 +136,7 @@ for (const [key, ui] of Object.entries(locales)) {
   const original = fs.readFileSync(file, 'utf8');
   const yearListPattern = /(<section class="year-list"[^>]*>).*?(<\/section>)/s;
   if (!yearListPattern.test(original)) throw new Error(`Cannot find year list in ${file}`);
-  const updated = original.replace(yearListPattern, `$1\n${yearListHtml(key)}\n    $2`);
+  const updated = original.replace(/<meta property="og:image" [^>]+>/, `<meta property="og:image" content="https://maloe.xyz/assets/annual/2026/cover${key === 'zh' ? '' : '-' + key}.jpg">`).replace(yearListPattern, `$1\n${yearListHtml(key)}\n    $2`);
   fs.writeFileSync(file, updated);
 }
 console.log(`Rendered ${entries.length} historical annual reviews in three languages`);

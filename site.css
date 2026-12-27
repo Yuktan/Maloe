@@ -40,7 +40,7 @@ img { max-width: 100%; }
   justify-content: space-between;
   gap: 24px;
   min-height: 74px;
-  padding: 0 max(32px, calc((100vw - 1300px) / 2));
+  padding: 0 max(32px, calc((100vw - 1184px) / 2));
   border-bottom: 1px solid var(--journal-line);
   background: rgba(237, 241, 240, .94);
   backdrop-filter: blur(18px);
@@ -245,7 +245,7 @@ img { max-width: 100%; }
 @media (max-width: 680px) {
   .journal-header { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; min-height: 94px; padding: 10px 18px 0; }
   .journal-brand { font-size: 25px; }
-  .journal-nav { grid-column: 1 / -1; grid-row: 2; gap: 22px; }
+  .journal-nav { grid-column: 1 / -1; grid-row: 2; gap: clamp(11px, 4vw, 26px); justify-content: space-between; }
   .journal-nav a { min-height: 42px; font-size: 13px; }
   .language-switcher { grid-column: 2; grid-row: 1; }
   .journal-page main { width: min(100% - 36px, 1236px); }
@@ -285,7 +285,7 @@ img { max-width: 100%; }
   .film-page .archive { padding: 42px 0 70px; }
 }
 @media (max-width: 420px) {
-  .journal-nav { gap: 11px; }
+  .journal-nav { gap: 10px; }
   .journal-nav a { font-size: 12px; }
   .annual-article .hero-board { grid-template-columns: 1fr; }
 }

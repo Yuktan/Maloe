@@ -6,9 +6,9 @@
     "dev": "node server.js",
     "start": "node server.js",
     "sync:film": "node scripts/render-film.js",
-    "sync:annual": "node scripts/render-annual.js",
+    "sync:annual": "node scripts/render-annual.js && node scripts/render-edition.js",
     "sync:products": "node scripts/render-products.js",
-    "check": "node --check server.js && node --check app.js && node --check locale.js && node --check film/gallery-data.js && node --check film/gallery.js && node --check scripts/render-film.js && node --check scripts/render-annual.js && node --check scripts/render-products.js && node --check products/demo.js && node --check annual/archive-data/2021.js && node --check annual/archive-data/2023.js && node --check annual/archive-data/2024.js && node scripts/check-content.js"
+    "check": "node --check server.js && node --check app.js && node --check locale.js && node --check film/gallery-data.js && node --check film/gallery.js && node --check scripts/render-film.js && node --check scripts/render-annual.js && node --check scripts/render-products.js && node --check products/demo.js && node --check annual/archive-data/2021.js && node --check annual/archive-data/2023.js && node --check annual/archive-data/2024.js && node scripts/check-content.js && node --check scripts/render-edition.js && node --check annual/2026/edition.js && node scripts/check-edition.js"
   },
   "engines": {
     "node": ">=18"

@@ -15,14 +15,14 @@ const locale = {
     restory: {
       kind: 'Mac 应用 · 年度影像', title: '把一年，重新讲一遍。',
       lead: 'RE:Story 从你导出的 Instagram Stories 出发，把零散的照片、视频和文字整理成一篇年度故事与两版竖屏影片。做完以后，随时回来看看那一年。',
-      demoIntro: '用示例界面展示主要流程。',
+      demoIntro: '这次我用自己的 511 条限时动态做了九章和两支短片。下面用示例界面演示制作过程。',
       steps: ['导入', '整理', '成片'], stepDetails: ['选择自己的 Stories 归档和年份。', '把片段串成有章节的年度回顾。', '得到回顾页面和两种影片剪辑。'],
       features: [
-        ['01', '从自己的素材开始', '导入 Instagram 官方导出包，选好年份。默认仅在这台 Mac 上保存和制作。'],
-        ['02', '从片段里找到故事', '不只是按日期排照片，也试着找出这一年反复出现的人、地方与变化。'],
+        ['01', '从自己的素材开始', '从 Instagram 的官方导出包里选一个年份。照片和视频上随手写的那几句话，也一起读。'],
+        ['02', '从片段里找到故事', '一月的雪夜，我在一条动态里打了个左括号。两小时十分钟后，另一条动态把它合上了。'],
         ['03', '留下一份能重看的作品', '做成可阅读的回顾页面，以及两版节奏不同的竖屏影片。'],
       ],
-      ui: { library: '我的作品', create: '制作盘点', import: '导入 Instagram 归档', archive: '2025 年的 Stories.zip', year: '选择年份', ready: '准备制作', organize: '正在整理这一年', chapter1: '春天', chapter2: '夏天', chapter3: '秋天', chapter4: '冬天', result: '你的年度故事', editA: '影片版本 A', editB: '影片版本 B', page: '回顾页面', done: '已完成' },
+      ui: { library: '我的作品', create: '制作盘点', import: '导入 Instagram 归档', archive: '2026 年的 Stories.zip', year: '选择年份', ready: '准备制作', organize: '正在整理这一年', chapter1: '括号', chapter2: '雪夜', chapter3: '山顶', chapter4: '赛场', result: '你的年度故事', editA: '主片 · 01:30', editB: '番外 · 00:54', page: '回顾页面', done: '已完成' },
     },
     filmcut: {
       kind: 'Mac 应用 · 胶片整理', title: '让双画幅，回到一张张照片。',
@@ -49,14 +49,14 @@ const locale = {
     restory: {
       kind: 'Mac app · year in pictures', title: 'Tell the story of your year again.',
       lead: 'RE:Story starts with your exported Instagram Stories and turns scattered photos, videos, and words into an annual story and two vertical film edits. A way to come back to that year whenever you want.',
-      demoIntro: 'A sample UI showing the main flow.',
+      demoIntro: 'My 511 Stories became nine chapters and two films. This demo illustrates the process.',
       steps: ['Import', 'Find the story', 'Watch it'], stepDetails: ['Choose your Stories archive and a year.', 'Bring the moments together in chapters.', 'Get a recap page and two film edits.'],
       features: [
-        ['01', 'Start with your own moments', 'Import the official Instagram export and pick a year. By default, the work stays on your Mac.'],
-        ['02', 'Find the thread', 'Go beyond a date-sorted slideshow to find the people, places, and changes that kept showing up.'],
+        ['01', 'Start with your own moments', 'Choose a year from your Instagram export. Even the little notes you wrote on photos and videos are part of the story.'],
+        ['02', 'Find the thread', 'In one Story on a snowy night, I opened a parenthesis. It took two hours and ten minutes to close it.'],
         ['03', 'Make something to revisit', 'Keep a readable recap page and two vertical films with different pacing.'],
       ],
-      ui: { library: 'My stories', create: 'Create', import: 'Import Instagram archive', archive: 'Stories from 2025.zip', year: 'Choose year', ready: 'Ready to create', organize: 'Putting the year together', chapter1: 'Spring', chapter2: 'Summer', chapter3: 'Autumn', chapter4: 'Winter', result: 'Your year in stories', editA: 'Film edit A', editB: 'Film edit B', page: 'Recap page', done: 'Finished' },
+      ui: { library: 'My stories', create: 'Create', import: 'Import Instagram archive', archive: 'Stories from 2026.zip', year: 'Choose year', ready: 'Ready to create', organize: 'Putting the year together', chapter1: 'An aside', chapter2: 'Snow', chapter3: 'Peaks', chapter4: 'Race day', result: 'Your year in stories', editA: 'Film · 01:30', editB: 'Extra · 00:54', page: 'Recap page', done: 'Finished' },
     },
     filmcut: {
       kind: 'Mac app · film workflow', title: 'Give every half-frame its own place.',
@@ -83,14 +83,14 @@ const locale = {
     restory: {
       kind: 'Aplikasi Mac · cerita setahun', title: 'Ceritakan lagi tahunmu.',
       lead: 'RE:Story memakai arsip Instagram Stories yang kamu ekspor untuk merangkai foto, video, dan tulisan menjadi cerita tahunan serta dua versi video vertikal. Jadi, kamu bisa kembali ke tahun itu kapan saja.',
-      demoIntro: 'Contoh tampilan untuk melihat alur utamanya.',
+      demoIntro: 'Dari 511 Story milikku lahirlah sembilan bab dan dua film pendek. Inilah contoh prosesnya.',
       steps: ['Masukkan arsip', 'Rangkai cerita', 'Tonton hasil'], stepDetails: ['Pilih arsip Stories dan tahunnya.', 'Susun momen menjadi beberapa bab.', 'Dapatkan halaman cerita dan dua versi video.'],
       features: [
-        ['01', 'Mulai dari momenmu sendiri', 'Masukkan arsip resmi dari Instagram dan pilih tahun. Secara bawaan, semuanya dikerjakan dan disimpan di Mac milikmu.'],
-        ['02', 'Cari benang ceritanya', 'Bukan sekadar menampilkan foto menurut tanggal, tapi mencari orang, tempat, dan perubahan yang terus muncul.'],
+        ['01', 'Mulai dari momenmu sendiri', 'Pilih tahun dari arsip resmi Instagram. Catatan kecil di foto dan video juga ikut dibaca.'],
+        ['02', 'Cari benang ceritanya', 'Pada malam bersalju di bulan Januari, aku membuka kurung di satu Story. Dua jam sepuluh menit kemudian, aku menutupnya di Story lain.'],
         ['03', 'Simpan untuk dilihat lagi', 'Hasilnya berupa halaman cerita yang enak dibaca dan dua video vertikal dengan ritme berbeda.'],
       ],
-      ui: { library: 'Ceritaku', create: 'Buat cerita', import: 'Masukkan arsip Instagram', archive: 'Stories 2025.zip', year: 'Pilih tahun', ready: 'Siap dibuat', organize: 'Merangkai momen setahun', chapter1: 'Musim semi', chapter2: 'Musim panas', chapter3: 'Musim gugur', chapter4: 'Musim dingin', result: 'Cerita setahunmu', editA: 'Video versi A', editB: 'Video versi B', page: 'Halaman cerita', done: 'Selesai' },
+      ui: { library: 'Ceritaku', create: 'Buat cerita', import: 'Masukkan arsip Instagram', archive: 'Stories 2026.zip', year: 'Pilih tahun', ready: 'Siap dibuat', organize: 'Merangkai momen setahun', chapter1: 'Kurung', chapter2: 'Salju', chapter3: 'Puncak', chapter4: 'Lomba', result: 'Cerita setahunmu', editA: 'Film · 01:30', editB: 'Bonus · 00:54', page: 'Halaman cerita', done: 'Selesai' },
     },
     filmcut: {
       kind: 'Aplikasi Mac · arsip film', title: 'Satu frame, satu foto yang rapi.',
@@ -130,8 +130,8 @@ function shell(key, suffix, title, description, body, image) {
   <link rel="canonical" href="https://maloe.xyz${current}">
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="https://maloe.xyz/products/${suffix}">
-  <link rel="stylesheet" href="/site.css?v=5">
-  <link rel="stylesheet" href="/products/products.css?v=2">
+  <link rel="stylesheet" href="/site.css?v=6">
+  <link rel="stylesheet" href="/products/products.css?v=3">
   <script src="/locale.js" defer></script>
 ${suffix ? '  <script src="/products/demo.js?v=1" defer></script>' : ''}
   <title>${escape(title)} · ${escape(c.brand)}</title>
@@ -155,7 +155,7 @@ function productCard(c, slug) {
   const isFilm = slug === 'filmcut';
   const preview = isFilm
     ? `<div class="product-card-filmstrip"><img src="/film/assets/thumb/5203/000012.jpg" alt="" loading="lazy"><img src="/film/assets/thumb/00000399/000019.jpg" alt="" loading="lazy"><span class="product-card-cut" aria-hidden="true"></span></div>`
-    : `<div class="product-card-story"><div class="product-card-story-cover"><img src="/assets/jakarta-sunset.webp" alt="" loading="lazy"></div><div class="product-card-story-copy"><span>2025</span><span>01 / 04</span><span>RE:Story</span></div></div>`;
+    : `<div class="product-card-story"><div class="product-card-story-cover"><img src="/assets/annual/2026/year-2026.webp" alt="" loading="lazy"></div><div class="product-card-story-copy"><span>2026</span><span>01 / 09</span><span>RE:Story</span></div></div>`;
   return `<a class="product-card product-card--${slug}" href="${route(c, slug + '/')}">
     <div class="product-card-copy"><div class="product-card-heading"><img src="${mark(slug)}" alt="" width="54" height="54"><div><span>${escape(p.kind)}</span><h2>${isFilm ? 'Filmcut' : 'RE:Story'}</h2></div></div><p>${escape(isFilm ? c.hubFilmcut : c.hubRestory)}</p><span class="product-card-link">${escape(c.view)} <span aria-hidden="true">↗</span></span></div>
     <div class="product-card-art" aria-hidden="true">${preview}</div>
@@ -171,9 +171,9 @@ function hub(key) {
 
 function restoryStage(c, index) {
   const u = c.restory.ui;
-  if (index === 0) return `<div class="restory-demo-panel restory-demo-import"><div class="restory-demo-panel-top"><span>${escape(u.create)}</span><span>2025</span></div><div class="restory-demo-import-card"><img src="${mark('restory')}" alt=""><strong>${escape(u.import)}</strong><span>${escape(u.archive)}</span><div class="restory-demo-chip-row"><em>${escape(u.year)} · 2025</em><em>${escape(u.ready)} ✓</em></div></div></div>`;
-  if (index === 1) return `<div class="restory-demo-panel restory-demo-chapters"><div class="restory-demo-panel-top"><span>${escape(u.organize)}</span><span>04 / 04</span></div><div class="restory-chapter-grid">${[u.chapter1,u.chapter2,u.chapter3,u.chapter4].map((name, i) => `<div class="restory-chapter restory-chapter--${i + 1}"><span>0${i + 1}</span><strong>${escape(name)}</strong></div>`).join('')}</div><div class="restory-demo-progress"><span></span></div></div>`;
-  return `<div class="restory-demo-panel restory-demo-result"><div class="restory-demo-panel-top"><span>${escape(u.result)}</span><span>${escape(u.done)} ✓</span></div><div class="restory-result-grid"><div class="restory-result-film"><img src="/assets/jakarta-sunset.webp" alt=""><span>${escape(u.editA)}</span></div><div class="restory-result-film"><img src="/film/assets/thumb/5203/000012.jpg" alt=""><span>${escape(u.editB)}</span></div><div class="restory-result-page"><span>2025</span><strong>${escape(u.page)}</strong><i></i><i></i><i></i></div></div></div>`;
+  if (index === 0) return `<div class="restory-demo-panel restory-demo-import"><div class="restory-demo-panel-top"><span>${escape(u.create)}</span><span>2026</span></div><div class="restory-demo-import-card"><img src="${mark('restory')}" alt=""><strong>${escape(u.import)}</strong><span>${escape(u.archive)}</span><div class="restory-demo-chip-row"><em>${escape(u.year)} · 2026</em><em>${escape(u.ready)} ✓</em></div></div></div>`;
+  if (index === 1) return `<div class="restory-demo-panel restory-demo-chapters"><div class="restory-demo-panel-top"><span>${escape(u.organize)}</span><span>04 / 09</span></div><div class="restory-chapter-grid">${[u.chapter1,u.chapter2,u.chapter3,u.chapter4].map((name, i) => `<div class="restory-chapter restory-chapter--${i + 1}"><span>0${i + 1}</span><strong>${escape(name)}</strong></div>`).join('')}</div><div class="restory-demo-progress"><span></span></div></div>`;
+  return `<div class="restory-demo-panel restory-demo-result"><div class="restory-demo-panel-top"><span>${escape(u.result)}</span><span>${escape(u.done)} ✓</span></div><div class="restory-result-grid"><div class="restory-result-film"><img src="/assets/annual/2026/palms.webp" alt=""><span>${escape(u.editA)}</span></div><div class="restory-result-film"><img src="/assets/annual/2026/suitcase.webp" alt=""><span>${escape(u.editB)}</span></div><div class="restory-result-page"><span>2026</span><strong>${escape(u.page)}</strong><i></i><i></i><i></i></div></div></div>`;
 }
 
 function filmcutStage(c, index) {
@@ -196,14 +196,26 @@ function demo(c, slug) {
   </section>`;
 }
 
+function caseStudy(key, slug) {
+  if (slug !== 'restory') return '';
+  const item = locale[key];
+  const [label, status] = {
+    zh: ['读我的 2026 年度盘点', '网页版开发中'],
+    en: ['Read my 2026 review', 'Web version in development'],
+    id: ['Baca catatan tahun 2026', 'Versi web sedang dikembangkan'],
+  }[key];
+  return `<div class="product-preview-link"><a href="${item.prefix}/annual/2026/">${label} ↗</a><small>${status}</small></div>`;
+}
+
 function detail(key, slug) {
   const c = locale[key];
   const p = c[slug];
   const other = slug === 'restory' ? 'filmcut' : 'restory';
   const name = slug === 'restory' ? 'RE:Story' : 'Filmcut';
   const otherName = other === 'restory' ? 'RE:Story' : 'Filmcut';
+  const caseName = {zh:'观看两支短片', en:'Watch both films', id:'Tonton kedua film'}[key];
   const body = `<nav class="product-breadcrumb" aria-label="${escape(c.products)}"><a href="${route(c)}">${escape(c.products)}</a><span aria-hidden="true">/</span><span>${name}</span></nav>
-  <header class="product-detail-hero product-detail-hero--${slug}"><div class="product-detail-copy"><div class="product-detail-identity"><img src="${mark(slug)}" alt="" width="64" height="64"><span>${name}</span></div><p class="journal-kicker">${escape(p.kind)}</p><h1>${escape(p.title)}</h1><p class="product-detail-lead">${escape(p.lead)}</p><a class="primary-link" href="#demo">${escape(c.demoTitle)} <span aria-hidden="true">↓</span></a></div><div class="product-detail-art" aria-hidden="true">${slug === 'restory' ? `<div class="product-detail-poster"><img src="/assets/jakarta-sunset.webp" alt=""><span>2025</span><strong>RE:Story</strong></div>` : `<div class="product-detail-split-art"><img src="/film/assets/thumb/5203/000012.jpg" alt=""><img src="/film/assets/thumb/00000399/000019.jpg" alt=""><span></span></div>`}</div></header>
+  <header class="product-detail-hero product-detail-hero--${slug}"><div class="product-detail-copy"><div class="product-detail-identity"><img src="${mark(slug)}" alt="" width="64" height="64"><span>${name}</span></div><p class="journal-kicker">${escape(p.kind)}</p><h1>${escape(p.title)}</h1><p class="product-detail-lead">${escape(p.lead)}</p><a class="primary-link" href="#demo">${escape(c.demoTitle)} <span aria-hidden="true">↓</span></a>${caseStudy(key, slug)}</div><div class="product-detail-art">${slug === 'restory' ? `<a class="product-detail-poster" href="${c.prefix}/annual/2026/#films" aria-label="${caseName}"><img src="/assets/annual/2026/ginkgo-cover.webp" alt=""><span>2026</span><strong>${caseName} ↗</strong></a>` : `<div class="product-detail-split-art" aria-hidden="true"><img src="/film/assets/thumb/5203/000012.jpg" alt=""><img src="/film/assets/thumb/00000399/000019.jpg" alt=""><span></span></div>`}</div></header>
   ${demo(c, slug)}
   <section class="product-features" aria-label="${escape(name)}"><div class="product-section-heading"><p class="journal-kicker">02 / ${escape(name)}</p><h2>${escape(c.madeFor)}</h2></div><div class="product-feature-grid">${p.features.map(([number, title, text]) => `<article><span>${number}</span><h3>${escape(title)}</h3><p>${escape(text)}</p></article>`).join('')}</div></section>
   <aside class="product-next"><div><span>${escape(c.also)}</span><h2>${otherName}</h2></div><a href="${route(c, other + '/')}">${escape(c.view)} <span aria-hidden="true">↗</span></a></aside>

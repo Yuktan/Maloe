@@ -1,0 +1,274 @@
+/* The journal opens on the current issue. Film stills retain their own proportions in the viewer. */
+.edition {
+  --ink:var(--journal-ink); --ink2:var(--journal-muted); --line:var(--journal-line);
+  --paper:var(--journal-paper); --serif:var(--journal-serif); --red:#a0444b;
+  --small:var(--journal-sans); --shadow:0 22px 36px -17px #132d3052,0 2px 5px #102f3310;
+  background:var(--journal-bg); text-rendering:optimizeLegibility;
+}
+.edition [hidden] { display:none !important }
+.edition :is(h1,h2,h3,p,figure) { margin:0 }
+.edition h1,.edition h2,.edition h3 { font-family:var(--serif); font-weight:500; color:var(--ink); text-wrap:balance }
+.edition button { cursor:pointer; background:none; border:0; padding:0; font:inherit; color:inherit }
+.edition main { width:min(100% - 112px,1184px) }
+.edition .journal-footer { width:min(100% - 112px,1184px) }
+.edition .journal-header { padding-inline:max(56px,calc((100vw - 1184px)/2)) }
+.e-eyeline,.cover-nav,.slide-arrows,.edition-actions,.read-button,.play-link,.journal-block>header,.journal-block>header a,.quiet-link,.scene-marker,.cue,.year-end { display:flex; align-items:center }
+.e-eyeline { column-gap:12px; font-size:14px; font-weight:600; letter-spacing:.09em; color:var(--ink2) }
+.e-eyeline i { width:29px; height:2px; background:var(--red) }
+.edition h1 { margin:30px 0 24px; font-size:clamp(58px,6.4vw,96px); line-height:1.04; letter-spacing:-.055em }
+.edition h1 span { color:var(--red) }
+:lang(zh-CN) .edition h1 { font-size:clamp(77px,7.55vw,110px); letter-spacing:-.046em; line-height:1.13 }
+.edition .issue-sub { font:400 clamp(18px,1.45vw,22px)/1.65 var(--serif); max-width:24em; color:var(--journal-body); text-wrap:pretty }
+:lang(zh-CN) .edition .issue-sub { max-width:16em; line-height:1.95 }
+.edition-actions { margin-top:35px; gap:clamp(20px,2.4vw,36px); flex-wrap:wrap }
+.edition-actions a { min-height:52px; font-size:15px; font-weight:600 }
+.edition a.read-button { gap:37px; background:var(--ink); color:white; padding:0 22px; border-radius:3px; transition:background .25s }
+.edition a.read-button:hover { background:#3b5559 }
+.edition .play-link { gap:9px; color:var(--ink) }
+.play-mark { width:16px; height:16px; flex:none; display:block }
+.play-link .play-mark { color:var(--red) }
+.play-link small,.cue small { font-size:12px; color:var(--ink2); font-weight:500; margin-left:3px; font-variant-numeric:tabular-nums }
+.edition .play-link:hover,.edition a.e-eyeline:hover,.journal-block>header a:hover,.year-end a:hover,.quiet-link:hover,.edition a.cue:hover { color:var(--red) }
+.e-arrow { display:inline-block; font:400 18px/1 var(--small); transition:transform .2s }
+.edition a:hover .e-arrow { transform:translate(2px,-2px) }
+
+/* Cover and diptychs */
+.issue-hero,.letter-hero { display:grid; grid-template-columns:43% 53%; gap:4%; align-items:center; padding:clamp(38px,5.6vw,86px) 0 clamp(44px,5vw,80px) }
+.issue-head { padding-bottom:26px }
+.cover-box { align-self:center; min-width:0; width:min(100%,635px); justify-self:end }
+.prints { position:relative; aspect-ratio:1.19; width:100% }
+.print-pair { position:absolute; inset:0; isolation:isolate }
+.edition .print-pair figure { position:absolute; background:#fdfcf8; box-shadow:var(--shadow); padding:1.8%; transition:transform .45s ease }
+.print-pair img { width:100%; height:100%; object-fit:cover; display:block }
+.edition .large-print { inset:1% 4% 2% 31%; transform:rotate(3.7deg) }
+.large-print img { object-position:50% 69% }
+.edition .small-print { width:39%; height:55%; left:3%; bottom:7%; transform:rotate(-8deg); padding:1.5% 1.5% 5.7%!important }
+.small-print img { object-position:50% 52% }
+.small-print figcaption { position:absolute; bottom:3%; right:5%; font:italic clamp(10px,1vw,14px)/1 Georgia,serif; color:#55554e; letter-spacing:.025em }
+.print-pair:hover .large-print { transform:rotate(2deg) translateY(-3px) }
+.print-pair:hover .small-print { transform:rotate(-5deg) translate(-4px,-4px) }
+.cover-nav { margin:clamp(18px,2.5vw,38px) 2% 0 5%; justify-content:space-between; font-size:13px; gap:10px; color:var(--ink2) }
+.cover-nav b { font:italic 15px Georgia,serif; color:var(--ink); margin-right:10px }
+.cover-nav em { font-style:normal }
+.slide-arrows { gap:2px; flex:none }
+.slide-arrows button { height:44px; width:44px; border-radius:50%; font:400 21px Georgia,serif; color:var(--ink) }
+.slide-arrows button:hover { background:#dfe6e4 }
+.slide-arrows small { font-size:12px; font-variant-numeric:tabular-nums; letter-spacing:.03em }
+.slide-arrows strong { color:var(--ink) }
+
+/* Archive, contact prints and projects */
+.journal-block { border-top:1px solid var(--line); padding:46px 0 clamp(72px,8vw,122px); scroll-margin-top:73px }
+.journal-block>header { justify-content:space-between; gap:18px; margin-bottom:32px }
+.journal-block h2 { font-size:clamp(31px,3vw,48px); line-height:1.22; letter-spacing:-.045em }
+.journal-block>header a,.journal-block>header>span,.quiet-link,.year-end { gap:9px; font-size:14px; font-weight:500; color:var(--ink2) }
+.journal-block>header a { min-height:44px }
+.shelf,.rolls,.work-pair,.film-pair { display:grid; gap:clamp(18px,2.4vw,34px); grid-template-columns:repeat(4,minmax(0,1fr)) }
+.shelf a div { overflow:hidden; background:#d7dfdd }
+.shelf img { width:100%; aspect-ratio:1.55; display:block; object-fit:cover; transition:transform .4s ease }
+.shelf a:hover img { transform:scale(1.03) }
+.shelf a>span { display:flex; align-items:center; justify-content:space-between; color:var(--ink); font:34px/1.15 var(--serif); letter-spacing:-.03em; margin:16px 0 6px }
+.shelf small,.rolls span { font-size:14px; color:var(--ink2); line-height:1.65 }
+.shelf a:hover span,.work-pair a:hover h3,.screen:hover h3 { color:var(--red) }
+.rolls { grid-template-columns:repeat(3,1fr); gap:clamp(12px,1.7vw,22px) }
+.rolls a { display:block; padding:10px; background:var(--paper); border:1px solid #26353612; transition:transform .3s ease }
+.rolls a:hover { transform:translateY(-4px) }
+.rolls img { width:100%; aspect-ratio:4/5; display:block; object-fit:cover }
+.rolls a span { display:block; text-align:right; font-size:12px; letter-spacing:.09em; margin:10px 3px 0 }
+.rolls a i { color:var(--red); padding:0 6px }
+.work-pair,.film-pair { grid-template-columns:1fr 1fr }
+.work-pair a { background:var(--paper); display:flex; align-items:center; padding:clamp(20px,2.6vw,36px); gap:24px }
+.work-pair .e-arrow { margin-left:auto; align-self:flex-start }
+.work-pair img { flex:none; width:clamp(48px,6vw,72px); height:auto }
+.work-pair h3,.screen h3 { font-size:clamp(24px,2.3vw,34px); line-height:1.28; letter-spacing:-.035em }
+.work-pair p,.screen p { margin-top:10px; font-size:15px; line-height:1.75; text-wrap:pretty }
+.edition .sign-off { font:italic 18px/1.75 var(--serif); text-align:center; padding:24px 0 56px; color:var(--ink2) }
+:lang(zh-CN) .edition .sign-off { font-style:normal }
+
+/* The letter */
+.letter-hero { grid-template-columns:1fr .95fr; gap:7%; padding-block:clamp(44px,5.6vw,78px); border-bottom:1px solid var(--line) }
+.letter-hero .e-eyeline { display:inline-flex; letter-spacing:.045em; min-height:40px; color:var(--ink2) }
+.letter-hero h1 { margin-top:22px }
+.letter-cover { position:relative; display:block; overflow:hidden; aspect-ratio:1.1; isolation:isolate; background:#28404a; box-shadow:0 8px 20px #0f302410 }
+.letter-cover img { width:100%; height:100%; min-height:100%; display:block; object-fit:cover; transition:transform .6s ease }
+.letter-cover:hover img { transform:scale(1.035) }
+.cover-ink { position:absolute; left:5%; top:0; font:italic clamp(136px,19vw,274px)/1 var(--serif); color:#fff8e6; opacity:.91; mix-blend-mode:screen }
+.letter-credit { position:absolute; bottom:0; left:0; width:100%; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12% 6% 6%; color:white; background:linear-gradient(transparent,#10142990); font:20px var(--serif) }
+.letter-credit i { font:italic 22px Georgia,serif }
+.letter-layout { display:grid; grid-template-columns:minmax(158px,18%) minmax(0,1fr); gap:5%; align-items:start }
+.chapter-index { position:sticky; z-index:2; top:104px; padding:0 0 24px; margin-top:86px }
+.chapter-index summary { display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; border-bottom:1px solid var(--line); padding:8px 0 16px; font-size:14px; cursor:pointer }
+.chapter-index summary::-webkit-details-marker { display:none }
+.chapter-index summary span::after { content:' ＋'; color:var(--red) }
+.chapter-index [open] summary span::after { content:' −' }
+.chapter-index summary small { font:13px Georgia,serif; color:var(--ink2) }
+.chapter-index nav { padding-top:14px; max-height:calc(100svh - 192px); overflow:auto; scrollbar-width:thin }
+.chapter-index nav a { display:flex; align-items:baseline; gap:12px; padding:10px 0; line-height:1.4; font-size:13px; color:var(--ink2) }
+.chapter-index nav a span { font:italic 13px Georgia,serif; min-width:15px }
+.chapter-index nav a:is(:hover,[aria-current]) { color:var(--red); font-weight:600 }
+.chapter-index nav .play-mark { align-self:center; width:14px; height:14px }
+.e-scene { position:relative; padding:clamp(60px,6.8vw,100px) 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,34%); gap:7%; align-items:start; scroll-margin-top:75px }
+.e-scene:last-of-type { border-bottom:0 }
+.scene-marker { gap:13px; font:14px Georgia,serif; color:var(--ink2); letter-spacing:.04em; min-height:30px }
+.scene-marker b { font:italic 24px var(--serif); letter-spacing:-.045em; color:var(--red) }
+.scene-marker i { width:23px; height:1px; background:#a7b7b4 }
+.e-scene h2 { margin:18px 0 30px; font-size:clamp(30px,3.1vw,45px); line-height:1.22; letter-spacing:-.045em }
+.prose { font:400 19px/1.76 var(--serif); color:#263c3f; overflow-wrap:anywhere; text-wrap:pretty }
+:lang(zh-CN) .prose { font:400 17px/2 var(--small); letter-spacing:.015em }
+.prose p+p { margin-top:1.05em }
+.prose .phrase { font-family:var(--serif); font-size:1.12em; line-height:1.77; padding-left:.85em; border-left:2px solid #c57b70; color:#803a41 }
+.prose .phrase+.phrase { margin:0; padding-top:2px }
+.prose .cue { display:inline-flex; gap:10px; padding:12px 0 9px; margin-top:20px; border-bottom:1px solid #a8b6b3; color:var(--ink); font:600 14px var(--small); letter-spacing:0 }
+.cue .play-mark { width:13px; color:var(--red) }
+.letter .scene-photos { position:sticky; top:max(97px,calc(50svh - 272px)); margin-top:69px }
+.scene-album { display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap }
+.scene-album a { position:relative; display:block; flex:0 0 calc((100% - 16px)/3); cursor:zoom-in; background:var(--paper); padding:4px; box-shadow:0 1px 4px #12332c12 }
+.scene-album a:first-child { flex-basis:100%; padding:9px; box-shadow:0 9px 24px -10px #10232138; margin-bottom:5px }
+.scene-album a img { display:block; height:auto; width:100%; aspect-ratio:1.04; object-fit:cover; transition:opacity .2s }
+.scene-album a:first-child img { aspect-ratio:4/5; object-position:50% 62% }
+#opening .scene-album a:first-child img,#daylight .scene-album a:first-child img { aspect-ratio:9/16; object-fit:contain }
+#race .scene-album a:first-child img { object-position:50% 58% }
+#cats .scene-album a:first-child img { object-position:50% 35% }
+.scene-album a:hover img { opacity:.85 }
+.duo a:nth-child(2) { width:36%; position:absolute; right:-3%; bottom:12%; transform:rotate(6deg); box-shadow:0 6px 16px #1c34294a }
+.duo a:nth-child(2) img { aspect-ratio:9/16 }
+.s-play { position:absolute; display:grid; place-items:center; color:#fff; background:#102428aa; width:26px; height:26px; bottom:8px; left:8px; border-radius:50% }
+a:first-child>.s-play { width:39px; height:39px; bottom:20px; left:20px }
+.s-play svg { width:40%; height:40% }
+.scene-photos figcaption { margin-top:12px; color:var(--ink2); font-size:13px; line-height:1.7 }
+.farewell { padding:0 0 clamp(84px,10vw,158px); font:500 clamp(28px,2.9vw,44px)/1.6 var(--serif); color:var(--ink); text-wrap:balance; letter-spacing:-.03em }
+.screen { display:grid; grid-template-columns:41% 1fr; align-items:center; gap:7%; color:var(--ink); padding:18px 6% 18px 18px; background:var(--paper) }
+.still { position:relative }
+.still img { width:100%; display:block; aspect-ratio:2/3; object-fit:cover }
+.still span { position:absolute; inset:0; margin:auto; width:50px; height:50px; background:var(--paper); border-radius:50%; display:grid; place-items:center; color:var(--ink) }
+.screen:hover .still span { background:var(--ink); color:white }
+.screen small { display:block; color:var(--red); margin-bottom:13px; font-size:13px }
+.edition .credit-line { font-size:13px; line-height:1.8; margin-top:19px; color:var(--ink2) }
+.credit-line a,.e-stage a { text-decoration:underline; text-underline-offset:4px }
+.notes { display:grid; grid-template-columns:1fr 1.4fr; align-items:start; gap:7%; padding-bottom:60px }
+.notes p { font-size:16px; line-height:2; margin-bottom:15px }
+.notes .quiet-link { display:inline-flex; color:var(--red); padding-block:8px }
+.year-end { justify-content:space-between; gap:18px; padding-bottom:38px }
+
+/* Viewer, opened only by the reader */
+html.observing { overflow:hidden }
+#viewer { background:#101818; color:white; width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; padding:0; border:0; margin:0 }
+#viewer::backdrop { background:#0d1716ee }
+.e-window { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:env(safe-area-inset-top) max(18px,3vw) env(safe-area-inset-bottom) }
+.e-stage { display:grid; min-height:0; place-items:center; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) }
+.e-stage img,.e-stage video { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain }
+.e-stage video { height:100%; aspect-ratio:9/16; background:black }
+.e-stage video::cue { font:16px var(--small); color:white; background:#101819ce }
+.e-bar,.e-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:62px; padding:7px 0; font:14px/1.45 var(--small); color:#dfebe8 }
+.e-bar span { letter-spacing:.025em }
+.e-foot { width:min(100%,706px); margin:auto }
+.e-foot p { text-align:center }
+.cinema .e-foot { justify-content:center; min-height:42px; font-size:11px; letter-spacing:.14em }
+.e-window button { font:25px/1 var(--small); height:44px; width:44px; flex:none; border:1px solid #ffffff4a; border-radius:50%; color:white }
+.e-window button:hover { background:#ffffff25 }
+
+
+@media (min-width:1031px) and (max-height:785px) {
+  .issue-hero { padding:38px 0 45px }
+  .cover-box { width:min(100%,calc(103svh - 134px)); justify-self:center }
+  .cover-nav { margin-top:18px }
+  .edition h1 { font-size:clamp(58px,6.25vw,82px) }
+  :lang(zh-CN) .edition h1 { font-size:clamp(77px,7.25vw,94px) }
+}
+@media (max-width:1030px) {
+  .edition main,.edition .journal-footer { width:calc(100% - 68px) }
+  .edition .journal-header { padding-inline:34px }
+  .issue-hero { grid-template-columns:minmax(0,44%) minmax(0,52%) }
+  .edition h1 { font-size:clamp(46px,6.65vw,69px) }
+  :lang(zh-CN) .edition h1 { font-size:7.7vw }
+  .edition .issue-sub { font-size:18px }
+  .edition-actions { gap:20px; margin-top:26px }
+  .edition-actions a { min-height:47px; font-size:14px }
+  .edition a.read-button { gap:18px; padding:0 19px }
+  .work-pair a { gap:15px; align-items:flex-start }
+  .screen { gap:18px; padding:16px }
+  .letter-layout { display:block }
+  .chapter-index { margin:0; padding:0; top:74px; background:var(--journal-bg); border-bottom:1px solid var(--line) }
+  .chapter-index summary { min-height:48px; padding:0 2px; border:0 }
+  .chapter-index nav { position:absolute; top:100%; left:0; right:0; max-height:calc(100svh - 162px); background:var(--paper); padding:12px 20px; box-shadow:0 20px 28px #0e252632 }
+  .chapter-index nav a { font-size:15px; min-height:44px }
+  .e-scene,#films { scroll-margin-top:122px }
+}
+@media (max-width:760px) {
+  .edition main,.edition .journal-footer { width:min(100% - 44px,650px) }
+  .edition .journal-header { padding-inline:22px }
+  .issue-hero,.letter-hero { grid-template-columns:1fr; gap:26px; padding:42px 0 34px }
+  .issue-head { padding:0 }
+  .e-eyeline { font-size:13px }
+  .edition h1 { font-size:clamp(45px,11.2vw,75px); margin:18px 0 }
+  :is(html[lang="en"], html[lang="id"]) .edition h1 br:first-of-type { display:none }
+  :lang(zh-CN) .edition h1 { font-size:clamp(54px,14.7vw,82px); line-height:1.12 }
+  .edition .issue-sub { font-size:17px; max-width:24em }
+  .edition-actions { margin-top:19px; gap:24px }
+  .cover-box { width:min(100%,495px); justify-self:center }
+  .prints { aspect-ratio:1.26 }
+  .cover-nav { margin:18px 0 0 }
+  .cover-nav em { font-size:12px }
+  .cover-nav b { margin-right:4px; font-size:13px }
+  .journal-block { padding:30px 0 55px }
+  .journal-block>header { margin-bottom:20px; gap:8px; flex-wrap:wrap }
+  .journal-block h2 { font-size:clamp(26px,6.9vw,33px) }
+  .journal-block>header a,.quiet-link { font-size:13px; gap:6px }
+  .shelf { grid-template-columns:1fr 1fr; gap:24px 14px }
+  .shelf a>span { font-size:28px; margin:10px 0 4px }
+  .shelf small { font-size:12px }
+  .rolls { gap:5px }
+  .rolls a { padding:4px }
+  .rolls a span { margin:6px 0 0; font-size:9px; letter-spacing:0; text-align:center }
+  .rolls a i { padding:0 1px }
+  .work-pair,.film-pair,.notes { grid-template-columns:1fr; gap:14px }
+  .work-pair a { padding:22px 18px }
+  .work-pair h3,.screen h3 { font-size:25px }
+  .work-pair p,.screen p { font-size:14px; line-height:1.6 }
+  .work-pair .e-arrow { font-size:15px }
+  .edition .sign-off { font-size:15px; padding:0 0 32px }
+  .letter-hero { padding-top:23px; gap:28px }
+  .letter-cover { aspect-ratio:1.42 }
+  .letter-credit { font-size:17px }
+  .e-scene { display:flex; flex-direction:column; gap:26px; padding:42px 0 }
+  .e-scene h2 { margin:13px 0 23px; font-size:clamp(29px,7vw,37px) }
+  .prose { font-size:18px; line-height:1.7 }
+  :lang(zh-CN) .prose { font-size:16px; line-height:1.94; letter-spacing:.01em }
+  .letter .scene-photos { margin:0; width:100%; position:static }
+  .scene-album { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); grid-auto-rows:minmax(0,1fr); align-items:stretch; height:min(94vw,428px); gap:8px; overflow:hidden }
+  .scene-album a,.scene-album a:first-child { min-height:0; min-width:0; height:100%; padding:4px; box-shadow:none; margin:0 }
+  .scene-album a:first-child { grid-row:span 3 }
+  .scene-album a:nth-last-child(3):first-child { grid-row:span 2 }
+  .scene-album a img,.scene-album a:first-child img,.duo a:nth-child(2) img { height:100%; width:100%; aspect-ratio:auto; object-fit:cover }
+  .scene-album.duo { grid-template-columns:1fr 1fr; height:min(79vw,420px) }
+  .duo a:first-child { grid-row:span 1 }
+  .duo a:nth-child(2) { width:auto; transform:none; box-shadow:none; position:relative; right:auto; bottom:auto }
+  #opening .scene-album a:first-child img { object-fit:contain; aspect-ratio:auto; background:#e5e9e5 }
+  #daylight .scene-album a:first-child img { width:100%; height:100%; aspect-ratio:auto; object-fit:cover }
+  #race .scene-album a:last-child img,#letters .scene-album a:last-child img { object-fit:contain; background:#f5f4ef }
+  .farewell { padding:10px 0 66px; font-size:26px }
+  .screen { grid-template-columns:minmax(96px,33%) 1fr; gap:18px; padding:12px 14px 12px 12px }
+  .screen small { font-size:12px; margin-bottom:9px }
+  .still span { width:40px; height:40px }
+  .e-bar,.e-foot { font-size:13px; min-height:60px }
+  .notes p { font-size:15px }
+}
+@media (max-width:680px) {
+  .chapter-index { top:94px }
+  .e-scene,#films { scroll-margin-top:142px }
+}
+@media (max-width:420px) {
+  .edition main,.edition .journal-footer { width:calc(100% - 36px) }
+  .edition .journal-header { padding-inline:18px }
+  .edition-actions { gap:15px }
+  .edition-actions a { font-size:13px }
+  .edition a.read-button { padding:0 14px; gap:13px }
+  .cover-nav { font-size:12px; gap:0 }
+  .slide-arrows { gap:0 }
+  .slide-arrows button { width:38px }
+  .rolls a span { font-size:8px }
+  .screen h3 { font-size:22px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edition * { transition:none!important; scroll-behavior:auto!important }
+}
+.front .journal-block h2 { scroll-margin-top:128px }

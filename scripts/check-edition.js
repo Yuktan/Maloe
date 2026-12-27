@@ -1,0 +1,84 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const { scenes, films, texts, media } = require('../annual/archive-data/2026');
+const root = path.resolve(__dirname, '..');
+const assetDir = path.join(root, 'assets', 'annual', '2026');
+const languages = [['zh','zh-CN',''], ['en','en','/en'], ['id','id','/id']];
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const protectedContent = /(?:\/Users\/|[a-z0-9.-]+@[\w-]+\.[a-z]+|@[a-z0-9_]{3,}|\.local-tests|cdninstagram\.com|scontent\.|file:\/\/)/i;
+const seconds = t => t.split(':').reduce((total, v) => 60 * total + Number(v), 0);
+
+// Only the approved derivatives and their matching public posters belong in this folder.
+const approved = ['cover.jpg', 'cover-id.jpg', 'cover-en.jpg', 'ginkgo-cover.webp'];
+for (const y of [2021,2023,2024,2025,2026]) approved.push(`year-${y}.webp`);
+for (const [key, [,motion]] of Object.entries(media)) {
+  approved.push(`${key}.webp`);
+  if (motion) approved.push(`${key}.mp4`);
+}
+for (const film of films) approved.push(`${film.key}.mp4`);
+assert.deepEqual(fs.readdirSync(assetDir).filter(n => n !== '.DS_Store').sort(), approved.sort(), 'Check public media list');
+assert.deepEqual(scenes.flatMap(s => s[4]).sort(), Object.keys(media).sort());
+for (const name of approved) {
+  const file = path.join(assetDir, name);
+  const stat = fs.lstatSync(file);
+  assert.ok(stat.isFile() && stat.size > 0 && stat.size < 25e6, name);
+  if (name.endsWith('.mp4')) {
+    const bytes = fs.readFileSync(file);
+    assert.ok(bytes.indexOf('ftyp') === 4 && bytes.indexOf('moov') > 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'), `Not ready for streaming: ${name}`);
+  }
+}
+const base = 'https://maloe.xyz';
+function checkLinks(route, html) {
+  for (const [, value] of html.matchAll(/(?:href|src|data-poster|property="og:image" content)="((?:\/|#|https:\/\/maloe\.xyz\/)[^"]*)"/g)) {
+    const url = new URL(value, base+route);
+    if (url.origin !== base) continue;
+    const local = url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '');
+    assert.ok(fs.existsSync(path.join(root, local)), `${route} links to missing ${value}`);
+    if (url.hash && local.endsWith('.html')) {
+      assert.ok(read(local).includes(`id="${url.hash.slice(1)}"`), `${route}: missing target ${value}`);
+    }
+  }
+}
+const timings = new Map();
+for (const [key, lang, prefix] of languages) {
+  const letter = read(prefix+'/annual/2026/index.html');
+  assert.equal(texts[key].length, scenes.length);
+  for (const url of ['/', '/annual/', '/annual/2026/', '/products/', '/products/restory/']) {
+    const html = read(prefix+url+'index.html');
+    checkLinks(prefix+url,html);
+    if (url==='/' || url==='/annual/2026/') {
+      assert.doesNotMatch(html,protectedContent);
+      assert.doesNotMatch(html,/<(?:video|source)\b|(?:src|as)="(?:[^"]*\.mp4|video)"/, 'Do not prefetch video');
+      assert.ok(html.includes(`href="${prefix}/products/restory/"`));
+    }
+    if (['/', '/products/restory/', '/annual/'].includes(url)) assert.ok(html.includes(`href="${prefix}/annual/2026/"`), url);
+  }
+  for (const [index,[anchor,,film,start,photos]] of scenes.entries()) {
+    const section = letter.split(`<section id="${anchor}"`)[1]?.split('</section>')[0];
+    assert.ok(section && section.includes(`data-film="${film}" data-at="${start}"`), `${key} #${anchor}${start}`);
+    assert.ok(texts[key][index].every(s => s.trim().length));
+    assert.deepEqual([...section.matchAll(/data-shot="([^"]+)"/g)].map(m=>m[1]), photos);
+    for (const id of photos) assert.ok(media[id][2][key].trim().length, id);
+  }
+  for (const film of films) {
+    const cues = read(`annual/2026/${film.key}-${lang}.vtt`).trim().split(/\r?\n\r?\n/);
+    assert.equal(cues.shift(),'WEBVTT');
+    let last = 0;
+    const starts = cues.map(block => {
+      assert.doesNotMatch(block, protectedContent);
+      const [time,...lines] = block.split(/\r?\n/);
+      const [a,b] = time.split(' --> ').map(seconds);
+      assert.ok(a === last && b > a && lines.join('').trim(), `${film.key} ${lang} ${time}${last}`);
+      last = b;
+      return a;
+    });
+    assert.equal(last,seconds(film.time));
+    if (!timings.has(film.key)) timings.set(film.key, starts);
+    assert.deepEqual(starts, timings.get(film.key));
+    for (const [anchor,,name,start] of scenes) {
+      if (name === film.key) assert.ok(starts.includes(start), `No matching cue for ${anchor}`);
+    }
+  }
+}
+console.log(`2026 · ${scenes.length} chapters · ${Object.keys(media).length} gallery items · ${approved.length} public assets · ${films.length * languages.length} caption tracks`);

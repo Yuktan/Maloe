@@ -12,7 +12,7 @@ const annualEntries = [
   require('../annual/archive-data/2023'),
   require('../annual/archive-data/2021'),
 ];
-const annualYears = ['2025', ...annualEntries.map(entry => entry.year)];
+const annualYears = ['2026', '2025', ...annualEntries.map(entry => entry.year)];
 
 for (const entry of annualEntries) {
   if (!/^20\d{2}$/.test(entry.year) || !entry.sections.length) throw new Error('年度盘点资料无效');
