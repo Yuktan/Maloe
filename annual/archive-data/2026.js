@@ -56,9 +56,9 @@ const scenes = [
   ['daylight','02.14 — 10.18','parenthesis',76.8,['sunlight','braid','bike','dog']],
 ];
 const films = [
-  {key:'parenthesis', poster:'palms', title, time:'01:30', music:'Savour The Moment', slug:'savour-the-moment',
+  {key:'parenthesis', poster:'palms', title, time:'01:30', music:'Savour The Moment', source:'https://www.silvermansound.com/free-music/savour-the-moment',
    note:t('一月的雪，十月的光，落在同一双手里。','January snow and October light, caught in the same hands.','Salju Januari dan cahaya Oktober di telapak tangan yang sama.')},
-  {key:'the-budget', poster:'suitcase', time:'00:54', music:'Snap Happy', slug:'snap-happy',
+  {key:'the-budget', poster:'suitcase', time:'00:54', music:'Snap Happy', source:'https://freemusicarchive.org/music/shane-ivers/single/snap-happy/',
    title:t('我觉得你这个方案不对','We Have Some Concerns','Ada yang Salah dengan Usulanmu'),
    note:t('一份预算，两只猫，和一项想翻倍的开销。','Two cats have a proposal for next year’s budget.','Dua kucing punya usulan untuk anggaran tahun depan.')}
 ];

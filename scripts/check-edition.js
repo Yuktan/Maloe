@@ -62,6 +62,7 @@ for (const [key, lang, prefix] of languages) {
     for (const id of photos) assert.ok(media[id][2][key].trim().length, id);
   }
   for (const film of films) {
+    assert.ok(letter.includes(`href="${film.source}"`), `Missing attribution: ${film.key}`);
     const cues = read(`annual/2026/${film.key}-${lang}.vtt`).trim().split(/\r?\n\r?\n/);
     assert.equal(cues.shift(),'WEBVTT');
     let last = 0;

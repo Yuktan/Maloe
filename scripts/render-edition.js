@@ -220,7 +220,7 @@ function letter(k){
       <div class="film-pair">${films.map(f=>linkFilm(k,f.key,0,`
         <div class="still"><img src="${shared}/${f.poster}.webp" loading="lazy" alt=""><span>${play}</span></div>
         <div><small>${w('play')}　${f.time}</small><h3>${esc(f.title[k])}</h3><p>${esc(f.note[k])}</p></div>`,'screen')).join('')}</div>
-      <p class="credit-line">${w('credit')} ${films.map(f=>`<a href="https://www.silvermansound.com/free-music/${f.slug}">${f.music}</a>`).join('　/　')}　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <p class="credit-line">${w('credit')} ${films.map(f=>`<a href="${f.source}">${f.music}</a>`).join('　/　')}　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     </section>
     <section class="journal-block notes" aria-labelledby="note-title">
       <h2 id="note-title">${w('afterword')}</h2><div><p>${w('process')}</p><a class="quiet-link" href="${p}/products/restory/">${w('tool')} ${arrow}</a></div>
