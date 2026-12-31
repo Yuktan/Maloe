@@ -16,7 +16,7 @@ for (const [key, [,motion]] of Object.entries(media)) {
   approved.push(`${key}.webp`);
   if (motion) approved.push(`${key}.mp4`);
 }
-for (const film of films) approved.push(`${film.key}.mp4`);
+for (const film of films) approved.push(`${film.key}.mp4`, `${film.key}-lite.mp4`);
 assert.deepEqual(fs.readdirSync(assetDir).filter(n => n !== '.DS_Store').sort(), approved.sort(), 'Check public media list');
 assert.deepEqual(scenes.flatMap(s => s[4]).sort(), Object.keys(media).sort());
 for (const name of approved) {
@@ -26,11 +26,21 @@ for (const name of approved) {
   if (name.endsWith('.mp4')) {
     const bytes = fs.readFileSync(file);
     assert.ok(bytes.indexOf('ftyp') === 4 && bytes.indexOf('moov') > 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'), `Not ready for streaming: ${name}`);
+    // A previous 720p export advertised H.264 Level 6.2 and a zero-length last frame.
+    const avc = bytes.indexOf('avcC');
+    assert.ok(avc > 0 && bytes[avc + 7] <= 41, `Check H.264 level: ${name}`);
+    const film = films.find(f => name === f.key+'.mp4' || name === f.key+'-lite.mp4');
+    if (film) {
+      const stts = bytes.indexOf('stts');
+      assert.ok(stts > 0 && bytes.readUInt32BE(stts + 8) === 1, `Expected constant frame durations: ${name}`);
+      assert.equal(bytes.readUInt32BE(stts + 12), seconds(film.time) * 30, `Check frame count: ${name}`);
+      assert.ok(bytes.readUInt32BE(stts + 16) > 0, `Empty video frame: ${name}`);
+    }
   }
 }
 const base = 'https://maloe.xyz';
 function checkLinks(route, html) {
-  for (const [, value] of html.matchAll(/(?:href|src|data-poster|property="og:image" content)="((?:\/|#|https:\/\/maloe\.xyz\/)[^"]*)"/g)) {
+  for (const [, value] of html.matchAll(/(?:href|src|data-poster|data-lite|property="og:image" content)="((?:\/|#|https:\/\/maloe\.xyz\/)[^"]*)"/g)) {
     const url = new URL(value, base+route);
     if (url.origin !== base) continue;
     const local = url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '');

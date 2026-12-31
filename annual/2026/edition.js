@@ -73,15 +73,87 @@
   const close=one('[data-dismiss]',dialog);
   const prev=one('[data-prev]',dialog);
   const next=one('[data-next]',dialog);
-  let shots=[],cursor=0,trigger;
+  let shots=[],cursor=0,trigger,stopPlayback;
   function release(){
-    const video=one('video',stage);
-    if(video){video.pause();video.removeAttribute('src');video.replaceChildren();video.load();}
+    stopPlayback?.();
+    stopPlayback=null;
     stage.replaceChildren();
+  }
+  function playVideo(video, link) {
+    const {lite,at}=link.dataset;
+    let position=Number(at)||0;
+    let source=link.href.split('#')[0];
+    let timer, recovery, attempt=0;
+    const active=()=>dialog.open && stage.contains(video);
+    const clear=()=>clearTimeout(timer);
+    const watch=()=>{
+      clear();
+      timer=setTimeout(recover,8000);
+    };
+    function recover(){
+      clear();
+      if(!active() || recovery || video.ended)return;
+      if(lite && source!==lite){
+        source=lite;
+        start();
+        return;
+      }
+      // Leave the native controls usable if a slow connection catches up.
+      recovery=document.createElement('div');
+      recovery.className='playback-recovery';
+      const retry=document.createElement('button');
+      retry.type='button';
+      retry.textContent=stage.dataset.retry;
+      retry.onclick=start;
+      const direct=document.createElement('a');
+      direct.href=source+(position?'#t='+position:'');
+      direct.textContent=stage.dataset.openVideo+' ↗';
+      direct.target='_blank';
+      direct.rel='noopener';
+      recovery.append(retry,direct);
+      stage.append(recovery);
+    }
+    function start(){
+      const request=++attempt;
+      recovery?.remove();
+      recovery=null;
+      video.src=source;
+      // Seek only once the new source has a timeline. Start playback in the tap handler.
+      video.onloadedmetadata=()=>{
+        if(position>0)video.currentTime=position;
+      };
+      watch();
+      video.play().catch(error=>{
+        if(request!==attempt || !active() || error.name==='AbortError')return;
+        if(error.name==='NotAllowedError')clear(); // Use the native play button.
+        else if(!video.error)recover();
+      });
+    }
+    video.onerror=recover;
+    video.onplay=watch;
+    video.onpause=()=>{if(video.paused)clear();};
+    video.onended=clear;
+    video.onseeking=()=>{position=video.currentTime;};
+    video.ontimeupdate=()=>{
+      if(video.readyState<2 || video.seeking || video.paused || video.currentTime===position)return;
+      position=video.currentTime;
+      recovery?.remove();
+      recovery=null;
+      watch();
+    };
+    stopPlayback=()=>{
+      clear();
+      video.onerror=video.onloadedmetadata=video.ontimeupdate=video.onplay=video.onseeking=null;
+      video.pause();
+      video.removeAttribute('src');
+      video.replaceChildren();
+      video.load();
+    };
+    start();
   }
   function show(){
     const a=shots[cursor];
-    const {film,poster,date,title,motion,at}=a.dataset;
+    const {film,poster,date,title,motion}=a.dataset;
     const isVideo=!!film||motion==='true';
     release();
     const el=document.createElement(isVideo?'video':'img');
@@ -98,7 +170,7 @@
     if(isVideo) {
       el.playsInline=true;
       el.controls=true;
-      el.preload='metadata';
+      el.preload='auto';
       el.poster=film?poster:one('img',a).src;
       if (film){
         for(const [lang,name] of [['zh-CN','中文'],['en','English'],['id','Bahasa Indonesia']]){
@@ -112,19 +184,17 @@
         el.muted=true;
         el.loop=true;
       }
-      el.src=a.href.split('#')[0];
       stage.append(el);
-      if(Number(at)>0)el.currentTime=Number(at);
-      el.play().catch(()=>{ /* Keep native controls for browsers that require a second tap. */ });
-    } else {
-      el.alt=one('img',a).alt;
-      el.src=a.href;
-      stage.append(el);
+      playVideo(el,a);
+      return;
     }
+    el.alt=one('img',a).alt;
+    el.src=a.href;
+    stage.append(el);
     el.addEventListener('error',()=>{
       if(!el.isConnected)return;
       const direct=document.createElement('a');
-      direct.href=a.href;direct.textContent='↗ '+(film?title:one('img',a).alt);
+      direct.href=a.href;direct.textContent='↗ '+el.alt;
       stage.replaceChildren(direct);
     },{once:true});
   }
