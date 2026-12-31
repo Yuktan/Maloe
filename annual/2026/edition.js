@@ -80,70 +80,95 @@
     stage.replaceChildren();
   }
   function playVideo(video, link) {
-    const {lite,at}=link.dataset;
-    let position=Number(at)||0;
-    let source=link.href.split('#')[0];
-    let timer, recovery, attempt=0;
+    const {lite,webm,at,film}=link.dataset;
+    const mp4=link.href.split('#')[0];
+    const hasMP4=video.canPlayType(film?'video/mp4; codecs="avc1.64001f, mp4a.40.2"':'video/mp4; codecs="avc1.64001f"');
+    const hasWebM=webm && video.canPlayType(film?'video/webm; codecs="vp9, opus"':'video/webm; codecs="vp9"');
+    const network=navigator.connection;
+    const slow=network?.saveData || network?.downlink<2 || ['slow-2g','2g','3g'].includes(network?.effectiveType);
+    const sources=(slow?[lite,mp4]:[mp4,lite]).filter(Boolean);
+    if(hasWebM) {
+      if(hasMP4)sources.push(webm);
+      else sources.unshift(webm);
+    }
+
+    let index=0, position=Number(at)||0, timer, attempt=0;
     const active=()=>dialog.open && stage.contains(video);
-    const clear=()=>clearTimeout(timer);
-    const watch=()=>{
+    const retry=document.createElement('button');
+    retry.type='button';
+    retry.className='playback-retry';
+    retry.textContent=stage.dataset.retry;
+    retry.onclick=()=>{index=0;start();};
+
+    function clear(){
+      clearTimeout(timer);
+      timer=null;
+    }
+    // Only switch a stalled source when neither playback nor downloading is progressing.
+    function watch(){
       clear();
-      timer=setTimeout(recover,8000);
-    };
+      if(!active() || document.hidden || video.paused || video.ended)return;
+      timer=setTimeout(()=>{
+        if(!document.hidden && !video.paused && !video.ended)recover();
+      },12000);
+    }
     function recover(){
       clear();
-      if(!active() || recovery || video.ended)return;
-      if(lite && source!==lite){
-        source=lite;
+      if(!active() || retry.isConnected || video.ended)return;
+      if(index+1<sources.length){
+        index++;
         start();
-        return;
+      }else{
+        stage.append(retry);
       }
-      // Leave the native controls usable if a slow connection catches up.
-      recovery=document.createElement('div');
-      recovery.className='playback-recovery';
-      const retry=document.createElement('button');
-      retry.type='button';
-      retry.textContent=stage.dataset.retry;
-      retry.onclick=start;
-      const direct=document.createElement('a');
-      direct.href=source+(position?'#t='+position:'');
-      direct.textContent=stage.dataset.openVideo+' ↗';
-      direct.target='_blank';
-      direct.rel='noopener';
-      recovery.append(retry,direct);
-      stage.append(recovery);
+    }
+    function visibility(){
+      if(document.hidden)clear();
+      else if(video.readyState<3 || video.seeking)watch();
     }
     function start(){
       const request=++attempt;
-      recovery?.remove();
-      recovery=null;
-      video.src=source;
-      // Seek only once the new source has a timeline. Start playback in the tap handler.
+      clear();
+      retry.remove();
+      video.src=sources[index];
       video.onloadedmetadata=()=>{
         if(position>0)video.currentTime=position;
       };
+      // Keep play() inside the tap. Some embedded browsers only allow muted playback.
+      function play(){
+        video.play().catch(error=>{
+          if(request!==attempt || !active() || error.name==='AbortError')return;
+          if(error.name==='NotAllowedError'){
+            clear();
+            if(!video.muted){
+              video.muted=true;
+              play();
+            }
+          }else if(!video.error)recover();
+        });
+      }
+      play();
       watch();
-      video.play().catch(error=>{
-        if(request!==attempt || !active() || error.name==='AbortError')return;
-        if(error.name==='NotAllowedError')clear(); // Use the native play button.
-        else if(!video.error)recover();
-      });
     }
     video.onerror=recover;
-    video.onplay=watch;
+    video.onwaiting=video.onplay=watch;
+    video.onprogress=()=>{if(timer)watch();};
+    video.onplaying=()=>{clear();retry.remove();};
     video.onpause=()=>{if(video.paused)clear();};
     video.onended=clear;
-    video.onseeking=()=>{position=video.currentTime;};
+    video.onseeking=()=>{position=video.currentTime;watch();};
     video.ontimeupdate=()=>{
       if(video.readyState<2 || video.seeking || video.paused || video.currentTime===position)return;
       position=video.currentTime;
-      recovery?.remove();
-      recovery=null;
-      watch();
+      if(video.readyState>=3)clear();
+      retry.remove();
     };
+    document.addEventListener('visibilitychange',visibility);
     stopPlayback=()=>{
       clear();
+      document.removeEventListener('visibilitychange',visibility);
       video.onerror=video.onloadedmetadata=video.ontimeupdate=video.onplay=video.onseeking=null;
+      video.onwaiting=video.onprogress=video.onplaying=null;
       video.pause();
       video.removeAttribute('src');
       video.replaceChildren();

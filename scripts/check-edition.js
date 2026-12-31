@@ -14,15 +14,20 @@ const approved = ['cover.jpg', 'cover-id.jpg', 'cover-en.jpg', 'ginkgo-cover.web
 for (const y of [2021,2023,2024,2025,2026]) approved.push(`year-${y}.webp`);
 for (const [key, [,motion]] of Object.entries(media)) {
   approved.push(`${key}.webp`);
-  if (motion) approved.push(`${key}.mp4`);
+  if (motion) approved.push(`${key}.mp4`, `${key}.webm`);
 }
-for (const film of films) approved.push(`${film.key}.mp4`, `${film.key}-lite.mp4`);
+for (const film of films) approved.push(`${film.key}.mp4`, `${film.key}-lite.mp4`, `${film.key}.webm`);
 assert.deepEqual(fs.readdirSync(assetDir).filter(n => n !== '.DS_Store').sort(), approved.sort(), 'Check public media list');
 assert.deepEqual(scenes.flatMap(s => s[4]).sort(), Object.keys(media).sort());
 for (const name of approved) {
   const file = path.join(assetDir, name);
   const stat = fs.lstatSync(file);
   assert.ok(stat.isFile() && stat.size > 0 && stat.size < 25e6, name);
+  if (name.endsWith('.webm')) {
+    const bytes = fs.readFileSync(file);
+    assert.ok(bytes.readUInt32BE(0) === 0x1a45dfa3 && bytes.includes('V_VP9'), `Invalid WebM: ${name}`);
+    if (films.some(f => name === f.key+'.webm')) assert.ok(bytes.includes('A_OPUS'), `Missing audio: ${name}`);
+  }
   if (name.endsWith('.mp4')) {
     const bytes = fs.readFileSync(file);
     assert.ok(bytes.indexOf('ftyp') === 4 && bytes.indexOf('moov') > 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'), `Not ready for streaming: ${name}`);
@@ -40,7 +45,7 @@ for (const name of approved) {
 }
 const base = 'https://maloe.xyz';
 function checkLinks(route, html) {
-  for (const [, value] of html.matchAll(/(?:href|src|data-poster|data-lite|property="og:image" content)="((?:\/|#|https:\/\/maloe\.xyz\/)[^"]*)"/g)) {
+  for (const [, value] of html.matchAll(/(?:href|src|data-poster|data-lite|data-webm|property="og:image" content)="((?:\/|#|https:\/\/maloe\.xyz\/)[^"]*)"/g)) {
     const url = new URL(value, base+route);
     if (url.origin !== base) continue;
     const local = url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '');
@@ -59,7 +64,10 @@ for (const [key, lang, prefix] of languages) {
     checkLinks(prefix+url,html);
     if (url==='/' || url==='/annual/2026/') {
       assert.doesNotMatch(html,protectedContent);
-      assert.doesNotMatch(html,/<(?:video|source)\b|(?:src|as)="(?:[^"]*\.mp4|video)"/, 'Do not prefetch video');
+      assert.doesNotMatch(html,/<(?:video|source)\b|(?:src|as)="(?:[^"]*\.(?:mp4|webm)\b|video")/, 'Do not prefetch video');
+      for (const [link, key] of html.matchAll(/<a [^>]*href="\/assets\/annual\/2026\/([\w-]+)\.mp4[^"]*"[^>]*>/g)) {
+        assert.ok(link.includes(`data-webm="/assets/annual/2026/${key}.webm"`), `Missing alternate format: ${key}`);
+      }
       assert.ok(html.includes(`href="${prefix}/products/restory/"`));
     }
     if (['/', '/products/restory/', '/annual/'].includes(url)) assert.ok(html.includes(`href="${prefix}/annual/2026/"`), url);

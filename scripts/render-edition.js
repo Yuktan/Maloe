@@ -17,8 +17,7 @@ const words = {
   prior:t('上一张','Previous','Sebelumnya'),
   next:t('下一张','Next','Berikutnya'),
   close:t('关闭','Close','Tutup'),
-  retry:t('重新播放','Try again','Coba lagi'),
-  openVideo:t('单独打开视频','Open video','Buka video'),
+  retry:t('重试','Try again','Coba lagi'),
   all:t('所有年份','All years','Semua tahun'),
   allPhotos:t('进入影集','Browse the archive','Buka arsip'),
   allProjects:t('所有作品','All projects','Semua karya'),
@@ -70,9 +69,9 @@ function shell(k, home, content) {
   ${Object.values(L).map(l=>`<link rel="alternate" hreflang="${l.lang}" href="https://maloe.xyz${l.prefix}${route}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="https://maloe.xyz${route}">
   <link rel="stylesheet" href="/site.css?v=6">
-  <link rel="stylesheet" href="/annual/2026/edition.css?v=2">
+  <link rel="stylesheet" href="/annual/2026/edition.css?v=3">
 ${home?`  <script>if (/^#(opening|health|connection|change|break|last|film)$/.test(location.hash)) location.replace('${p}/annual/2025/' + location.hash);</script>\n`:''}  <script src="/locale.js" defer></script>
-  <script src="/annual/2026/edition.js?v=2" defer></script>
+  <script src="/annual/2026/edition.js?v=3" defer></script>
 </head>
 <body id="top" class="journal-page edition ${home?'front':'letter'}">
   <a class="skip-link" href="#main-content">${skip}</a>
@@ -86,7 +85,7 @@ ${home?`  <script>if (/^#(opening|health|connection|change|break|last|film)$/.te
   <dialog id="viewer" aria-label="${words.gallery[k]}" data-gallery="${words.gallery[k]}" data-films="${words.films[k]}">
     <div class="e-window">
       <div class="e-bar"><span id="viewer-label" aria-live="polite"></span><button type="button" data-dismiss aria-label="${words.close[k]}">×</button></div>
-      <div class="e-stage" data-retry="${words.retry[k]}" data-open-video="${words.openVideo[k]}"></div>
+      <div class="e-stage" data-retry="${words.retry[k]}"></div>
       <div class="e-foot"><button type="button" data-prev aria-label="${words.prior[k]}">←</button><p id="viewer-caption"></p><button type="button" data-next aria-label="${words.next[k]}">→</button></div>
     </div>
   </dialog>
@@ -97,7 +96,7 @@ ${home?`  <script>if (/^#(opening|health|connection|change|break|last|film)$/.te
 
 const linkFilm = (k, key, start, body, cls='') => {
   const film=films.find(f=>f.key===key);
-  return `<a class="film-trigger ${cls}" data-film="${key}" data-at="${start}" data-title="${esc(film.title[k])}" data-poster="${shared}/${film.poster}.webp" data-lite="${shared}/${key}-lite.mp4?v=2" href="${shared}/${key}.mp4?v=2${start?'#t='+start:''}">${body}</a>`;
+  return `<a class="film-trigger ${cls}" data-film="${key}" data-at="${start}" data-title="${esc(film.title[k])}" data-poster="${shared}/${film.poster}.webp" data-lite="${shared}/${key}-lite.mp4?v=2" data-webm="${shared}/${key}.webm" href="${shared}/${key}.mp4?v=2${start?'#t='+start:''}">${body}</a>`;
 };
 function actions(k,home) {
   return `<div class="edition-actions">
@@ -173,7 +172,7 @@ function letter(k){
     const paragraphs=body.split('\n').map(line=>`<p${/^[“「]/.test(line)?' class="phrase"':''}>${esc(line)}</p>`).join('\n');
     const strip=assets.map((id,j)=>{
       const [date,motion,alt]=media[id];
-      return `<a data-shot="${id}" data-date="2026.${date}" data-motion="${motion}" href="${shared}/${id}.${motion?'mp4':'webp'}"><img src="${shared}/${id}.webp" alt="${esc(alt[k])}" loading="lazy" width="540" height="960">${motion?`<span class="s-play" aria-hidden="true">${play}</span>`:''}</a>`;
+      return `<a data-shot="${id}" data-date="2026.${date}" data-motion="${motion}"${motion?` data-webm="${shared}/${id}.webm"`:''} href="${shared}/${id}.${motion?'mp4':'webp'}"><img src="${shared}/${id}.webp" alt="${esc(alt[k])}" loading="lazy" width="540" height="960">${motion?`<span class="s-play" aria-hidden="true">${play}</span>`:''}</a>`;
     }).join('');
     return `<section id="${slug}" class="e-scene" aria-labelledby="title-${slug}">
       <div class="prose">
