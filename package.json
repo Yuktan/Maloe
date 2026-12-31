@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
+    "build": "node scripts/build-streams.js && node scripts/check-edition.js",
     "sync:film": "node scripts/render-film.js",
     "sync:annual": "node scripts/render-annual.js && node scripts/render-edition.js",
     "sync:products": "node scripts/render-products.js",
