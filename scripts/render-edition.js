@@ -71,7 +71,7 @@ function shell(k, home, content) {
   <link rel="stylesheet" href="/site.css?v=6">
   <link rel="stylesheet" href="/annual/2026/edition.css?v=3">
 ${home?`  <script>if (/^#(opening|health|connection|change|break|last|film)$/.test(location.hash)) location.replace('${p}/annual/2025/' + location.hash);</script>\n`:''}  <script src="/locale.js" defer></script>
-  <script src="/annual/2026/edition.js?v=3" defer></script>
+  <script src="/annual/2026/edition.js?v=4" defer></script>
 </head>
 <body id="top" class="journal-page edition ${home?'front':'letter'}">
   <a class="skip-link" href="#main-content">${skip}</a>
@@ -96,7 +96,7 @@ ${home?`  <script>if (/^#(opening|health|connection|change|break|last|film)$/.te
 
 const linkFilm = (k, key, start, body, cls='') => {
   const film=films.find(f=>f.key===key);
-  return `<a class="film-trigger ${cls}" data-film="${key}" data-at="${start}" data-title="${esc(film.title[k])}" data-poster="${shared}/${film.poster}.webp" data-lite="${shared}/${key}-lite.mp4?v=2" data-webm="${shared}/${key}.webm" href="${shared}/${key}.mp4?v=2${start?'#t='+start:''}">${body}</a>`;
+  return `<a class="film-trigger ${cls}" data-film="${key}" data-at="${start}" data-title="${esc(film.title[k])}" data-poster="${shared}/${film.poster}.webp" data-hls="${shared}/streams/${key}/index.m3u8" data-lite="${shared}/${key}-lite.mp4?v=2" data-webm="${shared}/${key}.webm" href="${shared}/${key}.mp4?v=2${start?'#t='+start:''}">${body}</a>`;
 };
 function actions(k,home) {
   return `<div class="edition-actions">

@@ -80,17 +80,19 @@
     stage.replaceChildren();
   }
   function playVideo(video, link) {
-    const {lite,webm,at,film}=link.dataset;
+    const {lite,webm,hls,at,film}=link.dataset;
     const mp4=link.href.split('#')[0];
     const hasMP4=video.canPlayType(film?'video/mp4; codecs="avc1.64001f, mp4a.40.2"':'video/mp4; codecs="avc1.64001f"');
     const hasWebM=webm && video.canPlayType(film?'video/webm; codecs="vp9, opus"':'video/webm; codecs="vp9"');
     const network=navigator.connection;
     const slow=network?.saveData || network?.downlink<2 || ['slow-2g','2g','3g'].includes(network?.effectiveType);
-    const sources=(slow?[lite,mp4]:[mp4,lite]).filter(Boolean);
+    const nativeHLS=hls && video.canPlayType('application/vnd.apple.mpegurl');
+    const sources=(slow||nativeHLS?[lite,mp4]:[mp4,lite]).filter(Boolean);
     if(hasWebM) {
       if(hasMP4)sources.push(webm);
       else sources.unshift(webm);
     }
+    if(nativeHLS)sources.unshift(hls);
 
     let index=0, position=Number(at)||0, timer, attempt=0;
     const active=()=>dialog.open && stage.contains(video);

@@ -11,6 +11,8 @@ const types = {
   '.jpeg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.m3u8': 'application/vnd.apple.mpegurl',
+  '.m4s': 'video/mp4',
   '.mp4': 'video/mp4',
   '.mov': 'video/quicktime',
   '.png': 'image/png',

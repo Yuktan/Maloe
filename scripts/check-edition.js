@@ -16,8 +16,36 @@ for (const [key, [,motion]] of Object.entries(media)) {
   approved.push(`${key}.webp`);
   if (motion) approved.push(`${key}.mp4`, `${key}.webm`);
 }
-for (const film of films) approved.push(`${film.key}.mp4`, `${film.key}-lite.mp4`, `${film.key}.webm`);
-assert.deepEqual(fs.readdirSync(assetDir).filter(n => n !== '.DS_Store').sort(), approved.sort(), 'Check public media list');
+for (const {key,time} of films) {
+  approved.push(`${key}.mp4`, `${key}-lite.mp4`, `${key}.webm`);
+  const dir = `streams/${key}`;
+  const playlist = name => fs.readFileSync(path.join(assetDir,dir,name+'.m3u8'),'utf8');
+  const master = playlist('index');
+  approved.push(dir+'/index.m3u8');
+  let timeline;
+  for (const quality of ['lite','hd']) {
+    assert.ok(master.includes('\n'+quality+'.m3u8\n'));
+    const variant = playlist(quality);
+    const init = `init-${quality}.mp4`;
+    assert.ok(variant.includes(`#EXT-X-MAP:URI="${init}"`) && variant.trim().endsWith('#EXT-X-ENDLIST'));
+    approved.push(dir+'/'+quality+'.m3u8',dir+'/'+init);
+    const durations = [...variant.matchAll(/#EXTINF:([\d.]+),\r?\n([\w-]+\.m4s)/g)].map(([,length,file],i)=>{
+      assert.equal(file,`${quality}-${String(i).padStart(2,'0')}.m4s`);
+      approved.push(dir+'/'+file);
+      return Number(length);
+    });
+    assert.equal(durations.reduce((a,b)=>a+b,0),seconds(time),key+' stream length');
+    if (timeline) assert.deepEqual(durations,timeline,key+' quality switch points');
+    timeline=durations;
+  }
+}
+function publicFiles(dir) {
+  return fs.readdirSync(dir,{withFileTypes:true}).filter(entry=>entry.name!=='.DS_Store').flatMap(entry=>{
+    const full=path.join(dir,entry.name);
+    return entry.isDirectory()?publicFiles(full):path.relative(assetDir,full).split(path.sep).join('/');
+  });
+}
+assert.deepEqual(publicFiles(assetDir).sort(), approved.sort(), 'Check public media list');
 assert.deepEqual(scenes.flatMap(s => s[4]).sort(), Object.keys(media).sort());
 for (const name of approved) {
   const file = path.join(assetDir, name);
@@ -28,6 +56,7 @@ for (const name of approved) {
     assert.ok(bytes.readUInt32BE(0) === 0x1a45dfa3 && bytes.includes('V_VP9'), `Invalid WebM: ${name}`);
     if (films.some(f => name === f.key+'.webm')) assert.ok(bytes.includes('A_OPUS'), `Missing audio: ${name}`);
   }
+  if (name.startsWith('streams/')) continue;
   if (name.endsWith('.mp4')) {
     const bytes = fs.readFileSync(file);
     assert.ok(bytes.indexOf('ftyp') === 4 && bytes.indexOf('moov') > 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'), `Not ready for streaming: ${name}`);
@@ -45,7 +74,7 @@ for (const name of approved) {
 }
 const base = 'https://maloe.xyz';
 function checkLinks(route, html) {
-  for (const [, value] of html.matchAll(/(?:href|src|data-poster|data-lite|data-webm|property="og:image" content)="((?:\/|#|https:\/\/maloe\.xyz\/)[^"]*)"/g)) {
+  for (const [, value] of html.matchAll(/(?:href|src|data-poster|data-lite|data-webm|data-hls|property="og:image" content)="((?:\/|#|https:\/\/maloe\.xyz\/)[^"]*)"/g)) {
     const url = new URL(value, base+route);
     if (url.origin !== base) continue;
     const local = url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '');
@@ -67,6 +96,7 @@ for (const [key, lang, prefix] of languages) {
       assert.doesNotMatch(html,/<(?:video|source)\b|(?:src|as)="(?:[^"]*\.(?:mp4|webm)\b|video")/, 'Do not prefetch video');
       for (const [link, key] of html.matchAll(/<a [^>]*href="\/assets\/annual\/2026\/([\w-]+)\.mp4[^"]*"[^>]*>/g)) {
         assert.ok(link.includes(`data-webm="/assets/annual/2026/${key}.webm"`), `Missing alternate format: ${key}`);
+        if (link.includes('data-film=')) assert.ok(link.includes(`data-hls="/assets/annual/2026/streams/${key}/index.m3u8"`), key);
       }
       assert.ok(html.includes(`href="${prefix}/products/restory/"`));
     }
